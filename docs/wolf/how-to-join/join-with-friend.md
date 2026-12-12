@@ -22,6 +22,10 @@ import Image from '@theme/IdealImage';
 - Minecraftを起動してからサーバーに参加できるボタンが表示されるまで少々時間がかかります
 :::
 
+:::caution 以前「ymg24mc」をフレンド追加した方へ
+「ymg24mc」は生活サーバー専用になりました。マイクラ人狼に参加するには、新たに「ymgsmc」のフレンド追加が必要です。
+:::
+
 ## Minecraftサーバーに接続する
 
 ➀ Minecraftの統合版を起動し、「プレイ」をクリックします  
@@ -47,7 +51,3 @@ import Image from '@theme/IdealImage';
 サーバーに接続できない場合は[こちらのよくある質問のページ](/docs/wolf/faq/joining-faults)をご覧いただくか、[サーバーアドレスによる接続](/docs/wolf/how-to-join/join-with-address)をご検討ください。
 
 :::
-
-⑧ 「マイクラ人狼イベント」を選択します　　
-
-<Image img={require('./img/how_to_join_friend_5.png')} alt="マイクラ人狼イベントの選択方法を示したスクリーンショット" />
