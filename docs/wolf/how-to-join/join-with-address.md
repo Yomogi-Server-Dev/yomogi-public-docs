@@ -21,7 +21,6 @@ import Image from '@theme/IdealImage';
 
 :::caution この方法のデメリット
 - Nintendo Switchで接続する際は、少々特殊な操作が必要になります
-- マイクラ人狼と生活サーバーの両方に参加される場合は、それぞれでサーバーアドレスの入力が必要になります
 :::
 
 ## Minecraftサーバーに接続する

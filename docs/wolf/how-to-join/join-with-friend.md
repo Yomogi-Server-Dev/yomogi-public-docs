@@ -10,18 +10,16 @@ import Image from '@theme/IdealImage';
 連携コードを確認する際とイベントに参加する際にこの操作が必要です。なお、イベント中はDiscordのVCにも参加する必要があります。
 
 :::tip このページの要約
-「ymg24mc」をフレンド追加すると、マイクラ人狼と生活サーバーの両方に参加できますが、少し不安定です
+「ymgsmc」をフレンド追加してマイクラ人狼に参加できますが、少し不安定です
 :::
 
 :::info この方法のメリット
  - Nintendo Switchの方でも、本体設定を変更することなく接続できます
- - 一回のフレンド追加で、マイクラ人狼と生活サーバーの両方に参加できます
 :::
 
 :::caution この方法のデメリット
-- 接続までに複数のサーバーを経由するため、接続が不安定になりやすいです
-- 特に、ポータルサーバーが停止している場合は接続できません
-- マイクラ人狼用サーバーに接続するために毎回ボタンを押す必要があるため、少々手間がかかります
+- この機能はマイクラ人狼イベント用サーバーを動かしている本体とは別のプログラムを挟んでおり、そちらに不具合があるとつながりません
+- Minecraftを起動してからサーバーに参加できるボタンが表示されるまで少々時間がかかります
 :::
 
 ## Minecraftサーバーに接続する
@@ -35,10 +33,10 @@ import Image from '@theme/IdealImage';
 
 <Image img={require('../../_shared/join-with-friend/how_to_join_friend_2.png')} alt="人物検索の位置を示したスクリーンショット" />
 
-④ 入力欄に「ymg24mc」と入力します  
+④ 入力欄に「ymgsmc」と入力します  
 ⑤ 検索結果右側の「追加」をクリックします  
 
-<Image img={require('../../_shared/join-with-friend/how_to_join_friend_3.png')} alt="ymg24mcの検索方法を示したスクリーンショット" />
+<Image img={require('../../_shared/join-with-friend/how_to_join_friend_3_wolf.png')} alt="ymgsmcの検索方法を示したスクリーンショット" />
 
 ⑥ Minecraftを再起動し、2分ほど待機します  
 ⑦ ワールド一覧に表示されている「よもぎサーバー」を選択します　　
