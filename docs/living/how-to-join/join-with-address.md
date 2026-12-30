@@ -42,6 +42,8 @@ Nintendo Switchの方は「サーバーを追加」ボタンがありません�
 ⑤ 「追加してプレイ」をクリックします  
 ⑥ サーバーに参加できます
 
+入ったあとにすることは「[はじめての人へ](/docs/living/how-to-join/first-steps)」をご覧ください。
+
 :::caution 注意
 サーバーに参加できない場合は[Minecraftの生活サーバーに参加できません](/docs/living/faq/joining-faults)をご覧ください。
 :::

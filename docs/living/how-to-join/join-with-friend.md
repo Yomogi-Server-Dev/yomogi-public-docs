@@ -42,6 +42,8 @@ import Image from '@theme/IdealImage';
 
 <Image img={require('../../_shared/join-with-friend/how_to_join_friend_4.png')} alt="よもぎサーバーの選択方法を示したスクリーンショット" />
 
+入ったあとにすることは「[はじめての人へ](/docs/living/how-to-join/first-steps)」をご覧ください。
+
 :::caution 注意
 サーバーに参加できない場合は[Minecraftの生活サーバーに参加できません](/docs/living/faq/joining-faults)をご覧いただくか、[サーバーアドレスによる参加](/docs/living/how-to-join/join-with-address)をご検討ください。
 :::

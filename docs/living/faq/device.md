@@ -3,10 +3,14 @@ sidebar_position: 2
 ---
 # PC/スマートフォン以外のデバイスからでも参加できますか？
 
-はい、参加可能です。
+はい、参加できます。入り方によって、することがちがいます。
 
-[フレンド追加による参加](/docs/living/how-to-join/join-with-friend)の場合は、特殊な操作なしにそのままご参加いただけます。  
-[サーバーアドレスによる参加](/docs/living/how-to-join/join-with-address)の場合は、以下の特殊な操作が必要になります。  
+| 入り方 | 特別な操作 |
+|---|---|
+| [フレンド追加による参加](/docs/living/how-to-join/join-with-friend) | いりません。そのまま参加できます |
+| [サーバーアドレスによる参加](/docs/living/how-to-join/join-with-address) | 必要です。下の機種ごとの説明をご覧ください |
+
+特別な操作のいらない、**フレンド追加による参加**がかんたんです。
 
 ### Nintendo Switch
 

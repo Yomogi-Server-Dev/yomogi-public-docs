@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
@@ -86,7 +88,7 @@ const config: Config = {
                     editUrl:
                         'https://github.com/Yomogi-Server-Dev/yomogi-public-docs/blob/main/',
                     blogSidebarCount: 'ALL',
-                    blogSidebarTitle: 'All our posts',
+                    blogSidebarTitle: 'すべての記事',
                     onInlineTags: 'warn',
                     onInlineAuthors: 'warn',
                     onUntruncatedBlogPosts: 'warn',
@@ -101,6 +103,26 @@ const config: Config = {
     ],
 
     plugins: [
+        // React 18 は、長い日本語の HTML を書き出す時に、まれに見えない文字 (NUL) を混ぜる。
+        // 見出しの id に入ると、目次やリンクからその見出しへ飛べなくなるので、書き出した後に取りのぞく。
+        // 検索などほかのプラグインが HTML を読む前に終わるように、いちばん初めに置き、同期で動かす。
+        function stripNulFromHtml() {
+            return {
+                name: 'strip-nul-from-html',
+                async postBuild({outDir}) {
+                    for (const file of fs.readdirSync(outDir, {recursive: true, encoding: 'utf8'})) {
+                        if (!file.endsWith('.html')) {
+                            continue;
+                        }
+                        const target = path.join(outDir, file);
+                        const html = fs.readFileSync(target, 'utf8');
+                        if (html.includes('\0')) {
+                            fs.writeFileSync(target, html.replaceAll('\0', ''));
+                        }
+                    }
+                },
+            };
+        },
         // 実際にはtailwindのクラスを一切使っていなかった(src/components配下を
         // 確認しても tw- 系のクラスは無い)ため、tailwindcss自体の適用は取りやめた
         // (未使用のCSSリセット分だけ配信バイト数が減る)。ただしautoprefixer
@@ -255,37 +277,21 @@ const config: Config = {
             },
         },
         navbar: {
-            title: 'Yomogi Server Guide',
+            title: 'よもぎサーバー ガイド',
             hideOnScroll: true,
             logo: {
                 alt: 'Yomogi Server Guide Logo',
                 src: 'img/yomogi4.png',
             },
-            // 以前は生活鯖・人狼鯖・利用規約が1本の"Tutorial"サイドバーに全部混在していた。
-            // 参考にした各サイト(React Native/Jest/Ionic等)はいずれも、内容の異なる
-            // ドキュメント群をナビバーの独立した項目に分け、それぞれ専用のサイドバーへ
-            // 誘導する構成にしている。同じ考え方で生活鯖/人狼鯖を独立させ、
-            // 横断的に使う「お問い合わせ」だけは単独リンクにした(利用規約はフッターへ移動)。
+            // 「何をしに来たか」で選べるように、行き先の名前をならべる。
             items: [
-                {
-                    type: 'docSidebar',
-                    sidebarId: 'livingSidebar',
-                    position: 'left',
-                    label: '生活サーバー',
-                },
-                {
-                    type: 'docSidebar',
-                    sidebarId: 'wolfSidebar',
-                    position: 'left',
-                    label: 'マイクラ人狼',
-                },
-                {to: '/blog', label: 'Blog', position: 'left'},
+                {to: '/docs/living/how-to-join/first-steps', label: 'はじめての人へ', position: 'left', activeBaseRegex: '/docs/living/how-to-join'},
+                {to: '/docs/living/commands', label: '機能をさがす', position: 'left', activeBaseRegex: '/docs/living/(commands|supplement)'},
+                {to: '/docs/living/faq', label: '困ったとき', position: 'left', activeBaseRegex: '/docs/living/faq'},
+                {to: '/docs/wolf/how-to-join', label: 'マイクラ人狼', position: 'left', activeBaseRegex: '/docs/wolf/'},
+                {to: '/blog', label: 'ブログ', position: 'left'},
                 {to: '/docs/inquiry', label: 'お問い合わせ', position: 'right'},
-                {
-                    href: 'https://github.com/Yomogi-Server-Dev/yomogi-public-docs',
-                    label: 'GitHub',
-                    position: 'right',
-                },
+                {href: 'https://discord.gg/twstSJnfyY', label: 'Discord', position: 'right'},
             ],
         },
         footer: {
@@ -294,13 +300,15 @@ const config: Config = {
                 {
                     title: 'ガイド',
                     items: [
-                        {label: '生活サーバー', to: '/docs/living/how-to-join'},
+                        {label: '生活サーバーの参加方法', to: '/docs/living/how-to-join'},
+                        {label: 'はじめての人へ', to: '/docs/living/how-to-join/first-steps'},
+                        {label: '機能をさがす', to: '/docs/living/commands'},
                         {label: 'マイクラ人狼', to: '/docs/wolf/how-to-join'},
                         {label: '利用規約', to: '/docs/tos/terms-of-use'},
                     ],
                 },
                 {
-                    title: 'Community',
+                    title: '連絡・相談',
                     items: [
                         {
                             label: 'Discord',
@@ -313,7 +321,7 @@ const config: Config = {
                     ],
                 },
                 {
-                    title: 'More',
+                    title: 'そのほか',
                     items: [
                         {
                             label: '公式ホームページ',

@@ -1,0 +1,49 @@
+.box {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--ifm-color-primary);
+}
+
+.title {
+    margin-bottom: 0.75rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.link {
+    display: block;
+    height: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--ifm-color-emphasis-300);
+    border-radius: 8px;
+    color: inherit;
+}
+
+.link:hover {
+    border-color: var(--ifm-color-primary);
+    background: var(--ymg-tint);
+    color: inherit;
+    text-decoration: none;
+}
+
+.name {
+    display: block;
+    font-weight: 700;
+    color: var(--ifm-color-primary);
+}
+
+.desc {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.87rem;
+    line-height: 1.6;
+}

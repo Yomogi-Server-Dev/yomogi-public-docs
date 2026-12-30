@@ -1,107 +1,123 @@
-import React, {type ReactNode} from 'react';
-import clsx from 'clsx';
+import React, {useState, type FormEvent, type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
+import {useHistory} from '@docusaurus/router';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
-import {CircleDot, CalendarClock, Map, Swords, Building2} from 'lucide-react';
-import FeatureIndex from '@site/src/components/FeatureIndex';
-import {livingFeatureCategories} from '@site/src/data/livingFeatures';
+import {Search} from 'lucide-react';
+import {getFeature} from '@site/src/data/pageLinks';
 import {wolfFeatureCategories} from '@site/src/data/wolfFeatures';
 
 import styles from './index.module.css';
 
-// 以前は「/」を開くと即座に /docs/intro へリダイレクトしており、
-// トップページ自体が存在しない状態だった(React Native/Ionic/Jest等の
-// 参考サイトはいずれも「まず何のサーバーか・何ができるか」を伝える
-// ヒーローセクションを持っている)。同じ考え方で、生活サーバー/マイクラ人狼
-// それぞれへの入口を最初に見せるトップページを新設する。
-function HomepageHeader() {
-    const {siteConfig} = useDocusaurusContext();
+// トップページの役目は、来た人を目的のページへ 1〜2 回で送ること。
+// 上から「さがす」「はじめて遊ぶ」「やりたい事から選ぶ」「マイクラ人狼」「困ったとき」の順にならべる。
+
+const POPULAR = [
+    {to: '/docs/living/commands', label: 'すべての機能'},
+    {to: '/docs/living/how-to-join', label: '入り方'},
+    {to: '/docs/living/commands/phone', label: 'よもぎ端末'},
+    {to: '/docs/living/commands/land-protection', label: '土地の買い方'},
+    {to: '/docs/living/commands/money', label: 'お金のかせぎ方'},
+    {to: '/docs/living/commands/vehicles', label: '車'},
+];
+
+const STEPS = [
+    {
+        to: '/docs/living/how-to-join',
+        photo: 'step1',
+        title: 'サーバーに入る',
+        desc: 'スマートフォン・PC・Switchなどの機種ごとに、動画と絵で説明します。',
+    },
+    {
+        to: '/docs/living/how-to-join/first-steps',
+        photo: 'step2',
+        title: '自分の家を建てる',
+        desc: '入ってから家を建てるまでに、何をすればよいかを順番に説明します。',
+    },
+    {
+        to: '/docs/living/commands/phone',
+        photo: 'step3',
+        title: 'よもぎ端末を使う',
+        desc: 'ワープも買い物も、このスマホのような道具から。コマンドを覚えなくても遊べます。',
+    },
+];
+
+const PURPOSES = [
+    {title: 'お金をかせぎたい', photo: 'money', pages: ['role', 'shop', 'part-time-job', 'jobboard']},
+    {title: '土地を買って、家を建てたい', photo: 'house', pages: ['land-protection', 'chest-protection', 'buildingmarket', 'elevator']},
+    {title: '買い物をしたい・お店を開きたい', photo: 'shop', pages: ['tradingboard', 'chest-shop', 'staffed-register', 'trade']},
+    {title: 'ほかの場所へ行きたい', photo: 'move', pages: ['warps', 'vehicles', 'island']},
+    {title: 'ほかの人と仲良くなりたい', photo: 'people', pages: ['sns', 'company', 'mail', 'limited-vc']},
+    {title: '遊びたい', photo: 'play', pages: ['fishing', 'cooking', 'gacha', 'athletic', 'card-games']},
+];
+
+const HELPS = [
+    {to: '/docs/living/faq/joining-faults', label: 'サーバーに参加できません'},
+    {to: '/docs/living/faq', label: '困っていることから、答えをさがす'},
+    {to: '/docs/inquiry', label: '運営に質問・相談する'},
+    {to: '/docs/tos/terms-of-use', label: '利用規約を読む'},
+];
+
+function Photo({name, width, height}: {name: string; width: number; height: number}) {
+    return <img src={useBaseUrl(`/img/home/${name}.jpg`)} alt="" width={width} height={height} loading="lazy" />;
+}
+
+function SearchForm() {
+    const history = useHistory();
+    const action = useBaseUrl('/search');
+    const [query, setQuery] = useState('');
+    const submit = (event: FormEvent) => {
+        event.preventDefault();
+        if (query.trim()) {
+            history.push(`${action}?q=${encodeURIComponent(query.trim())}`);
+        }
+    };
     return (
-        <header className={clsx('hero', styles.heroBanner)}>
-            <div className="container">
-                <Heading as="h1" className="hero__title">
-                    {siteConfig.title}
+        <form className={styles.search} role="search" action={action} onSubmit={submit}>
+            <input
+                type="search"
+                name="q"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="知りたいことを入力"
+                aria-label="ガイドの中をさがす"
+            />
+            <button type="submit">
+                <Search aria-hidden="true" />
+                さがす
+            </button>
+        </form>
+    );
+}
+
+function Hero() {
+    return (
+        <header className={styles.hero}>
+            <img
+                className={styles.heroPhoto}
+                src={useBaseUrl('/img/home/hero.jpg')}
+                alt="龍が見下ろす、空に浮かぶ島のロビー"
+                width={1200}
+                height={675}
+            />
+            <div className={styles.heroPanel}>
+                <Heading as="h1">
+                    <span>よもぎサーバー</span>
+                    <span>公式ガイド</span>
                 </Heading>
-                <p className="hero__subtitle">{siteConfig.tagline}</p>
-                <p className={styles.heroDescription}>
-                    Minecraft統合版で遊べる「生活・経済サーバー」と、毎週土曜21:30開催の
-                    「マイクラ人狼」。2つのサービスを無料で提供しています。
-                </p>
-                <p className={styles.heroNote}>
-                    サーバーの雰囲気をまず知りたい方は
-                    <a href="https://www.ymg24.org/" target="_blank" rel="noopener noreferrer">
-                        公式ホームページ
-                    </a>
-                    へ。ここ(サーバーガイド)では、生活サーバー・マイクラ人狼の詳しい使い方をまとめています。
-                </p>
-                <div className={styles.buttons}>
-                    <Link
-                        className="button button--primary button--lg"
-                        to="/docs/living/how-to-join">
-                        <Building2 className={styles.buttonIcon} aria-hidden="true" />
-                        生活サーバーを見る
-                    </Link>
-                    <Link
-                        className={clsx('button button--lg', styles.wolfButton)}
-                        to="/docs/wolf/how-to-join">
-                        <Swords className={styles.buttonIcon} aria-hidden="true" />
-                        マイクラ人狼を見る
-                    </Link>
-                </div>
-                <div className={styles.statsBar}>
-                    <StatPill number="無料" label="参加費" />
-                    <StatPill number="275種" label="釣れる魚" />
-                    <StatPill number="47種" label="人狼の役職" />
-                    <StatPill number="24h" label="生活サーバー稼働" />
-                </div>
-                <nav className={styles.quickNav} aria-label="ページ内ナビゲーション">
-                    <a href="#living-features" className={styles.quickNavLink}>
-                        <Map className={styles.quickNavIcon} aria-hidden="true" />
-                        生活サーバーの機能を見る ↓
-                    </a>
-                    <a href="#wolf-features" className={clsx(styles.quickNavLink, styles.quickNavLinkWolf)}>
-                        <Swords className={styles.quickNavIcon} aria-hidden="true" />
-                        人狼の機能を見る ↓
-                    </a>
-                </nav>
+                <p>使い方から、値段・上限・計算のしかたなどの細かい仕様まで、くわしく説明しています。</p>
+                <SearchForm />
+                <ul className={styles.popular} aria-label="よく読まれるページ">
+                    {POPULAR.map((page) => (
+                        <li key={page.to}>
+                            <Link to={page.to}>{page.label}</Link>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </header>
-    );
-}
-
-function StatPill({number, label}: {number: string; label: string}) {
-    return (
-        <div className={styles.statPill}>
-            <span className={styles.statNumber}>{number}</span>
-            <span className={styles.statLabel}>{label}</span>
-        </div>
-    );
-}
-
-function WolfHighlight() {
-    return (
-        <section className={styles.wolfSection}>
-            <div className="container">
-                <div className={clsx('card', styles.wolfCard)}>
-                    <div className="card__body">
-                        <Heading as="h2" className={styles.wolfCardTitle}>
-                            <Swords className={styles.wolfCardIcon} aria-hidden="true" />
-                            マイクラ人狼
-                        </Heading>
-                        <p>
-                            毎週土曜日21:30から開催。会議・投票を行いながら、弓や狙撃銃を使ったPvPで
-                            相手陣営の全滅を目指します。遊べる役職は驚異の47種類！
-                            初めての参加でも安心のサポート体制です。
-                        </p>
-                        <Link className={clsx('button', styles.wolfButton)} to="/docs/wolf/how-to-join">
-                            参加方法を見る →
-                        </Link>
-                    </div>
-                </div>
-            </div>
-        </section>
     );
 }
 
@@ -111,45 +127,111 @@ export default function Home(): ReactNode {
         <Layout
             title={siteConfig.title}
             description="よもぎサーバー(YOMOGI Server) 公式ガイド。生活・経済サーバーとマイクラ人狼の遊び方をご案内します。">
-            <HomepageHeader />
+            <Hero />
             <main>
-                <FeatureIndex
-                    id="living-features"
-                    eyebrow={
-                        <>
-                            <CircleDot aria-hidden="true" />
-                            24時間稼働中
-                        </>
-                    }
-                    title={
-                        <>
-                            <Map aria-hidden="true" />
-                            生活サーバーの全機能
-                        </>
-                    }
-                    lead="気になる項目をタップすると、詳しい使い方のページに移動します。"
-                    categories={livingFeatureCategories}
-                />
-                <WolfHighlight />
-                <FeatureIndex
-                    id="wolf-features"
-                    eyebrow={
-                        <>
-                            <CalendarClock aria-hidden="true" />
-                            毎週土曜 21:30開催
-                        </>
-                    }
-                    title={
-                        <>
-                            <Swords aria-hidden="true" />
-                            マイクラ人狼の全機能
-                        </>
-                    }
-                    lead="気になる項目をタップすると、詳しい使い方のページに移動します。"
-                    categories={wolfFeatureCategories}
-                    accent="var(--wolf-accent)"
-                    muted
-                />
+                <section className={styles.section} aria-labelledby="start">
+                    <div className="container">
+                        <Heading as="h2" id="start">
+                            生活サーバーで、はじめて遊ぶ
+                        </Heading>
+                        <p className={styles.lead}>
+                            Minecraft統合版があれば、無料で24時間いつでも遊べます。お金をかせいで、土地を買って、家やお店を建ててくらすサーバーです。
+                        </p>
+                        <ol className={styles.steps}>
+                            {STEPS.map((step) => (
+                                <li key={step.to}>
+                                    <Link to={step.to}>
+                                        <Photo name={step.photo} width={640} height={360} />
+                                        <strong>{step.title}</strong>
+                                        <span>{step.desc}</span>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                </section>
+
+                <section className={styles.section} aria-labelledby="purpose">
+                    <div className="container">
+                        <Heading as="h2" id="purpose">
+                            やりたい事から選ぶ
+                        </Heading>
+                        <div className={styles.purposes}>
+                            {PURPOSES.map((purpose) => (
+                                <section key={purpose.title} className={styles.purpose}>
+                                    <Photo name={purpose.photo} width={560} height={350} />
+                                    <div>
+                                        <Heading as="h3">{purpose.title}</Heading>
+                                        <ul>
+                                            {purpose.pages.map((page) => {
+                                                const item = getFeature(`living/commands/${page}`);
+                                                return (
+                                                    <li key={page}>
+                                                        <Link to={`/docs/${item.path}`}>{item.title}</Link>
+                                                        <span>{item.desc}</span>
+                                                    </li>
+                                                );
+                                            })}
+                                        </ul>
+                                    </div>
+                                </section>
+                            ))}
+                        </div>
+                        <p className={styles.all}>
+                            <Link className="button button--primary button--lg" to="/docs/living/commands">
+                                すべての機能からさがす
+                            </Link>
+                        </p>
+                    </div>
+                </section>
+
+                <section className={styles.wolf} aria-labelledby="wolf">
+                    <div className="container">
+                        <Heading as="h2" id="wolf">
+                            マイクラ人狼
+                        </Heading>
+                        <p className={styles.lead}>
+                            毎週土曜日の21:30から開くイベントです。会議と投票をしながら、弓や銃で相手の陣営をたおします。はじめての人には、始まる時にルールを説明します。
+                        </p>
+                        <p className={styles.wolfStart}>
+                            <Link className={styles.wolfButton} to="/docs/wolf/how-to-join">
+                                参加方法
+                            </Link>
+                            <Link className={styles.wolfButton} to="/docs/wolf/how-to-play">
+                                ルール
+                            </Link>
+                        </p>
+                        <div className={styles.wolfLists}>
+                            {wolfFeatureCategories.map((group) => (
+                                <div key={group.id}>
+                                    <Heading as="h3">{group.category}</Heading>
+                                    <ul>
+                                        {group.items.map((item) => (
+                                            <li key={item.path}>
+                                                <Link to={`/docs/${item.path}`}>{item.title}</Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+
+                <section className={styles.section} aria-labelledby="help">
+                    <div className="container">
+                        <Heading as="h2" id="help">
+                            困ったとき
+                        </Heading>
+                        <ul className={styles.helps}>
+                            {HELPS.map((page) => (
+                                <li key={page.to}>
+                                    <Link to={page.to}>{page.label}</Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </section>
             </main>
         </Layout>
     );

@@ -1,201 +1,408 @@
-.heroBanner {
-    padding: 5rem 0 4rem;
-    text-align: center;
+/* ---- いちばん上: ロビーの写真と、さがす所 ---- */
+.hero {
     position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 460px;
     overflow: hidden;
-    background: linear-gradient(180deg, var(--ifm-color-emphasis-100) 0%, var(--ifm-background-color) 100%);
+    background: #b9d3ea;
 }
 
-/* 画像素材が無いため、CSSだけで柔らかいグラデーションの"ぼかし玉"を
-   2つ配置して奥行きを出す(参考サイトのヒーロー背景でよく使われる手法)。
-   pointer-events: noneでクリック等の操作を一切妨げないようにしている。 */
-.heroBanner::before,
-.heroBanner::after {
-    content: '';
+/* 龍が、左の白い板にかくれないように、写真は右へ寄せて置く */
+.heroPhoto {
     position: absolute;
-    border-radius: 50%;
-    filter: blur(60px);
-    pointer-events: none;
-    z-index: 0;
+    inset: 0 0 0 auto;
+    width: 78%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 30%;
 }
 
-.heroBanner::before {
-    width: 420px;
-    height: 420px;
-    top: -180px;
-    left: -120px;
-    background: color-mix(in srgb, var(--ifm-color-primary) 35%, transparent);
-}
-
-.heroBanner::after {
-    width: 360px;
-    height: 360px;
-    bottom: -160px;
-    right: -100px;
-    background: color-mix(in srgb, var(--ifm-color-primary-light) 30%, transparent);
-}
-
-.heroBanner .container {
+.heroPanel {
     position: relative;
-    z-index: 1;
+    width: min(33rem, 100%);
+    margin: 2.5rem 0 2.5rem max(1rem, calc((100vw - 1320px) / 2 + 1rem));
+    padding: 2rem 2.1rem 1.7rem;
+    border-radius: 12px;
+    background: var(--ymg-paper);
 }
 
-.heroDescription {
-    max-width: 640px;
-    margin: 0 auto 2rem;
-    font-size: 1.05rem;
+.heroPanel h1 {
+    margin-bottom: 0.6rem;
+    font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.15rem);
+    font-weight: 900;
+    line-height: 1.35;
+}
+
+.heroPanel h1 span {
+    display: inline-block;
+}
+
+.heroPanel p {
+    margin-bottom: 1.2rem;
+}
+
+.search {
+    display: flex;
+    border: 2px solid var(--ifm-color-primary);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.search:focus-within {
+    outline: 3px solid var(--ifm-color-primary-lighter);
+    outline-offset: 2px;
+}
+
+.search input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.8rem 1rem;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    outline: 0;
+}
+
+.search button {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0 1.2rem;
+    font: inherit;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--ymg-on-primary);
+    background: var(--ifm-color-primary);
+    border: 0;
+    cursor: pointer;
+}
+
+.search button:hover {
+    background: var(--ifm-color-primary-darker);
+}
+
+.search svg {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+.popular {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.1rem;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.popular a {
+    display: inline-block;
+    padding: 0.25rem 0;
+    font-weight: 600;
+}
+
+/* ---- 共通 ---- */
+.section {
+    padding: 3.25rem 0 0;
+}
+
+.section:last-child {
+    padding-bottom: 3.5rem;
+}
+
+.section h2,
+.wolf h2 {
+    margin-bottom: 0.4rem;
+    font-size: 1.65rem;
+    word-break: auto-phrase;
+}
+
+.lead {
+    max-width: 44rem;
+    margin-bottom: 1.4rem;
+}
+
+/* ---- はじめて遊ぶ (1・2・3 の順に進む) ---- */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.steps li {
+    counter-increment: step;
+}
+
+.steps a {
+    position: relative;
+    display: block;
+    color: inherit;
+}
+
+.steps a:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+.steps img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.steps a::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2.6rem;
+    height: 2.6rem;
+    display: grid;
+    place-items: center;
+    border-radius: 10px 0;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--ymg-on-primary);
+    background: var(--ifm-color-primary);
+}
+
+.steps strong {
+    display: block;
+    margin: 0.75rem 0 0.2rem;
+    font-size: 1.2rem;
+    color: var(--ifm-color-primary);
+}
+
+.steps a:hover strong,
+.steps a:focus-visible strong {
+    text-decoration: underline;
+}
+
+.steps span {
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* ---- やりたい事から選ぶ ---- */
+.purposes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.25rem 2.5rem;
+    margin-top: 1.4rem;
+}
+
+.purpose {
+    display: grid;
+    grid-template-columns: 11.5rem 1fr;
+    gap: 1.2rem;
+    align-items: start;
+}
+
+.purpose img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.purpose h3 {
+    margin-bottom: 0.35rem;
+    font-size: 1.15rem;
+    word-break: auto-phrase;
+}
+
+.purpose ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.purpose li {
+    padding: 0.35rem 0;
+    line-height: 1.55;
+}
+
+.purpose li a {
+    display: block;
+    font-weight: 600;
+}
+
+.purpose li span {
+    font-size: 0.86rem;
     color: var(--ifm-color-emphasis-800);
 }
 
-/* ホームページ(ymg24.org、外部・初心者向けの概要サイト)とこのサーバー
-   ガイド(詳しい情報の置き場所)の役割の違いが伝わるよう、控えめな注釈
-   として案内を添える。本文より小さく・薄い色にして、hero本来の主役
-   (タイトル・CTA)を邪魔しないようにする。 */
-.heroNote {
-    max-width: 560px;
-    margin: -1.5rem auto 2rem;
-    font-size: 0.85rem;
-    color: var(--ifm-color-emphasis-600);
+.all {
+    margin: 2.25rem 0 0;
 }
 
-.heroNote a {
-    margin: 0 0.2rem;
-    font-weight: 600;
+/* ---- マイクラ人狼 (夜に開くイベントなので、ここだけ夜の色) ---- */
+.wolf {
+    margin-top: 3.5rem;
+    padding: 3rem 0 2.75rem;
+    color: #f1ecff;
+    background: #2a1c52;
 }
 
-.buttons {
+.wolfStart {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
     flex-wrap: wrap;
-    margin-bottom: 2.5rem;
-}
-
-.buttons a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.buttonIcon {
-    width: 1.1rem;
-    height: 1.1rem;
-    stroke-width: 2.25;
-}
-
-.statsBar {
-    display: flex;
-    align-items: stretch;
-    justify-content: center;
     gap: 0.75rem;
-    flex-wrap: wrap;
-}
-
-.statPill {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.15rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: var(--ifm-card-border-radius);
-    background: var(--ifm-background-surface-color);
-    border: 1px solid var(--ifm-color-emphasis-200);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    min-width: 110px;
-}
-
-.statNumber {
-    font-size: 1.4rem;
-    font-weight: 900;
-    color: var(--ifm-color-primary);
-    line-height: 1.2;
-}
-
-.statLabel {
-    font-size: 0.8rem;
-    color: var(--ifm-color-emphasis-700);
-}
-
-.wolfSection {
-    padding: 0 0 3rem;
-}
-
-.wolfCard {
-    max-width: 860px;
-    margin: 0 auto;
-    border: 1px solid var(--ifm-color-emphasis-200);
-    border-left: 4px solid var(--wolf-accent);
-}
-
-.wolfCardTitle {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-}
-
-.wolfCardIcon {
-    width: 1.5rem;
-    height: 1.5rem;
-    stroke-width: 2.25;
-    color: var(--wolf-accent);
-    flex-shrink: 0;
+    margin-bottom: 1.75rem;
 }
 
 .wolfButton {
-    border: 2px solid var(--wolf-accent);
-    color: var(--wolf-accent) !important;
-    background: transparent;
+    padding: 0.7rem 1.8rem;
+    border-radius: 8px;
+    font-weight: 700;
+    color: #2a1c52;
+    background: #fff;
 }
 
 .wolfButton:hover {
-    background: color-mix(in srgb, var(--wolf-accent) 12%, transparent);
+    color: #2a1c52;
+    background: #ddd0ff;
     text-decoration: none;
 }
 
-.quickNav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1.75rem;
-    flex-wrap: wrap;
-    margin-top: 1.75rem;
+.wolfLists {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1.25rem 1.5rem;
 }
 
-.quickNavLink {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.85rem;
+.wolfLists h3 {
+    margin-bottom: 0.3rem;
+    font-size: 1rem;
+}
+
+.wolfLists ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wolfLists a {
+    display: inline-block;
+    padding: 0.28rem 0;
+    color: #cdbcff;
+}
+
+.wolfLists a:hover {
+    color: #fff;
+}
+
+/* ---- 困ったとき ---- */
+.helps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 2.5rem;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.helps li {
+    border-bottom: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.helps a {
+    display: block;
+    padding: 0.85rem 0.25rem;
     font-weight: 600;
-    color: var(--ifm-color-primary);
-    padding-bottom: 2px;
-    border-bottom: 2px solid transparent;
-    transition: border-color 0.15s ease;
 }
 
-.quickNavIcon {
-    width: 0.95rem;
-    height: 0.95rem;
-    stroke-width: 2.5;
+@media (max-width: 996px) {
+    .steps {
+        gap: 1rem;
+    }
+
+    .purposes {
+        grid-template-columns: 1fr;
+    }
 }
 
-.quickNavLink:hover {
-    border-bottom-color: var(--ifm-color-primary);
-    text-decoration: none;
-}
+@media (max-width: 700px) {
+    .hero {
+        display: block;
+        min-height: 0;
+        background: none;
+    }
 
-.quickNavLinkWolf {
-    color: var(--wolf-accent);
-}
+    .heroPhoto {
+        position: static;
+        display: block;
+        width: 100%;
+        height: 190px;
+        object-position: 60% 20%;
+    }
 
-.quickNavLinkWolf:hover {
-    border-bottom-color: var(--wolf-accent);
-}
+    .heroPanel {
+        width: auto;
+        margin: 0;
+        padding: 1.3rem 1rem 0;
+    }
 
-@media screen and (max-width: 480px) {
-    .heroBanner {
-        padding: 2rem 1rem;
+    .section {
+        padding-top: 2.5rem;
+    }
+
+    /* スマートフォンでは、絵を左・文を右にして、3 つが 1 画面に入るようにする */
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .steps a {
+        display: grid;
+        grid-template-columns: 8.5rem 1fr;
+        grid-template-rows: auto 1fr;
+        column-gap: 0.9rem;
+    }
+
+    .steps img {
+        grid-row: 1 / 3;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+    }
+
+    .steps a::before {
+        width: 2rem;
+        height: 2rem;
+        font-size: 1.1rem;
+    }
+
+    .steps strong {
+        margin-top: 0;
+        font-size: 1.1rem;
+    }
+
+    .steps span {
+        font-size: 0.88rem;
+        line-height: 1.6;
+    }
+
+    .purposes {
+        gap: 1.75rem;
+    }
+
+    .purpose {
+        grid-template-columns: 6.5rem 1fr;
+        gap: 0.9rem;
+    }
+
+    .purpose img {
+        aspect-ratio: 1;
+        object-fit: cover;
+    }
+
+    .helps {
+        grid-template-columns: 1fr;
     }
 }

@@ -1,14 +1,15 @@
 import React, {type ReactNode} from 'react';
 import OriginalDocItemFooter from '@theme-original/DocItem/Footer';
 import FeedbackWidget from '@site/src/components/FeedbackWidget';
+import NextPages from '@site/src/components/NextPages';
 
-// 全ドキュメントページの末尾(タグ・編集リンクの下、ページ送りの上)に
-// フィードバックボタンを表示するためのwrap swizzle。
+// 本文の終わりに、次に読むページ・役に立ったかのボタン・編集リンクの順で出す。
 export default function DocItemFooterWrapper(): ReactNode {
     return (
         <>
-            <OriginalDocItemFooter />
+            <NextPages />
             <FeedbackWidget />
+            <OriginalDocItemFooter />
         </>
     );
 }

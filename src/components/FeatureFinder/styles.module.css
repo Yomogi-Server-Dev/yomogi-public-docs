@@ -1,0 +1,113 @@
+.finder {
+    margin-top: 1.5rem;
+}
+
+.search {
+    position: relative;
+    max-width: 34rem;
+}
+
+.search svg {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    width: 1.25rem;
+    height: 1.25rem;
+    transform: translateY(-50%);
+    color: var(--ifm-color-primary);
+    pointer-events: none;
+}
+
+.search input {
+    width: 100%;
+    padding: 0.8rem 1rem 0.8rem 2.8rem;
+    font: inherit;
+    font-size: 1rem;
+    color: inherit;
+    background: var(--ifm-background-surface-color);
+    border: 2px solid var(--ifm-color-primary);
+    border-radius: 8px;
+}
+
+.count {
+    min-height: 1.6rem;
+    margin: 0.4rem 0 0;
+    font-size: 0.9rem;
+}
+
+.jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.jump a {
+    padding: 0.4rem 0.85rem;
+    border-radius: 6px;
+    background: var(--ymg-tint);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.empty {
+    padding: 1rem 1.1rem;
+    border-radius: 8px;
+    background: var(--ymg-tint);
+}
+
+.group {
+    margin-top: 2.25rem;
+}
+
+.groupTitle {
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    column-gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ifm-color-emphasis-300);
+}
+
+.list li {
+    border-bottom: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.item {
+    display: flex;
+    gap: 0.85rem;
+    height: 100%;
+    padding: 0.85rem 0.5rem;
+    color: inherit;
+}
+
+.item:hover {
+    background: var(--ymg-tint);
+    color: inherit;
+    text-decoration: none;
+}
+
+.item svg {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.15rem;
+    color: var(--ifm-color-primary);
+}
+
+.name {
+    display: block;
+    font-weight: 700;
+    color: var(--ifm-color-primary);
+}
+
+.desc {
+    display: block;
+    font-size: 0.88rem;
+    line-height: 1.6;
+}

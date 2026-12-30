@@ -9,13 +9,18 @@
    (primary〜lightest)をきちんと定義している(標準テンプレートは
    ライトモードのInfima既定色をそのまま使っていた)。 */
 :root {
-    --ifm-color-primary: #2f9e44;
-    --ifm-color-primary-dark: #2a8d3d;
-    --ifm-color-primary-darker: #278539;
-    --ifm-color-primary-darkest: #206e2f;
-    --ifm-color-primary-light: #34af4b;
-    --ifm-color-primary-lighter: #3cba55;
-    --ifm-color-primary-lightest: #57cf6e;
+    /* 白い地の上のリンクの文字が読みやすいように、前の緑 (#2f9e44) より暗くした */
+    --ifm-color-primary: #237a35;
+    --ifm-color-primary-dark: #1f6e30;
+    --ifm-color-primary-darker: #1e682d;
+    --ifm-color-primary-darkest: #185525;
+    --ifm-color-primary-light: #27863a;
+    --ifm-color-primary-lighter: #288c3d;
+    --ifm-color-primary-lightest: #2e9e45;
+    /* 緑の上に乗せる字の色と、うすい緑の地 */
+    --ymg-on-primary: #fff;
+    --ymg-tint: #eef6ef;
+    --ymg-paper: #fff;
     --ifm-code-font-size: 95%;
     --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
     --ifm-font-family-base: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -50,6 +55,9 @@ html {
     --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
     --ifm-navbar-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
     --wolf-accent: #a78bfa;
+    --ymg-on-primary: #10261a;
+    --ymg-tint: #203227;
+    --ymg-paper: #1b1b1d;
 }
 
 /* 見出しはボディ本文よりわずかに字間を締めて、デザインされた印象を強める */
@@ -57,19 +65,68 @@ h1, h2, h3, .hero__title {
     letter-spacing: -0.01em;
 }
 
-/* カードにホバー時のわずかな浮き上がりを付け、クリックできる要素だと
-   直感的に伝わるようにする(参考にした各サイトも特徴カードにホバー演出を持つ) */
-.card {
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+/* キーボードで動かしている時に、今どこを選んでいるかをはっきり見せる */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--ifm-color-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
 }
 
-.card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+.button--primary {
+    color: var(--ymg-on-primary);
 }
 
-[data-theme='dark'] .card:hover {
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+.button--primary:hover {
+    color: var(--ymg-on-primary);
+}
+
+/* 動きを減らす設定の人には、動きを付けない */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* 本文の幅。1 行が長すぎると、次の行の頭を見失いやすい */
+.markdown > p,
+.markdown > ul,
+.markdown > ol {
+    max-width: 46rem;
+}
+
+/* 題は、開き方と最初の説明が 1 画面に入る大きさにする */
+.markdown {
+    --ifm-h1-font-size: 2.25rem;
+    --ifm-h2-font-size: 1.6rem;
+    --ifm-h3-font-size: 1.25rem;
+}
+
+@media (max-width: 996px) {
+    .markdown {
+        --ifm-h1-font-size: 1.8rem;
+        --ifm-h2-font-size: 1.4rem;
+        --ifm-h3-font-size: 1.15rem;
+    }
+}
+
+/* 手順の番号を大きくして、今どこまで進んだかを追いやすくする */
+.markdown > ol > li::marker {
+    font-weight: 700;
+    color: var(--ifm-color-primary);
+}
+
+.markdown > ol > li + li {
+    margin-top: 0.6rem;
 }
 
 /* ============================================================
@@ -108,6 +165,32 @@ h1, h2, h3, .hero__title {
     border-radius: var(--ifm-card-border-radius);
 }
 
+/* スマホでは、最後の列がつぶれて縦に長くならないように、字とすき間を少しつめる */
+@media (max-width: 996px) {
+    .markdown table {
+        font-size: 0.92rem;
+    }
+
+    .markdown th,
+    .markdown td {
+        padding: 0.55rem 0.5rem;
+    }
+
+    /* 長いコマンドだけは途中で折る。金額の「YG」などは折らない */
+    .markdown td code {
+        overflow-wrap: anywhere;
+    }
+
+    .markdown th {
+        min-width: 3.4em;
+    }
+
+    .markdown td:nth-child(2):last-child,
+    .markdown td:nth-child(3):last-child {
+        min-width: 6.5em;
+    }
+}
+
 .markdown table tr:hover {
     background-color: color-mix(in srgb, var(--ifm-color-primary) 8%, transparent);
 }
@@ -144,19 +227,71 @@ h1, h2, h3, .hero__title {
     border-radius: 6px;
 }
 
-/* ナビゲーションバーに半透明の質感を付け、スクロール後にコンテンツが
-   下に透けて見えるようにする。
-   注意: 以前はbackdrop-filterで"すりガラス"効果も付けていたが、CSSの
-   仕様上backdrop-filterを持つ要素はその子孫のposition:fixed要素の
-   基準(containing block)になってしまう。DocusaurusのモバイルサイドバーはDOM上
-   .navbarの内側にレンダリングされるため、スマートフォンでハンバーガー
-   メニューを開いた際にメニューパネル全体が画面全体ではなく.navbarの
-   高さに押しつぶされて表示される不具合が発生していた
-   (2026-09-07 鯖民からのご報告により発覚)。
-   この不具合を確実に解消するため、backdrop-filterは使わず半透明の
-   背景色のみに留める。 */
-.navbar {
-    background-color: color-mix(in srgb, var(--ifm-navbar-background-color) 90%, transparent);
+/* 上のメニューは透かさない。下の文字と重なって読みにくくなるため。
+   注意: ここに backdrop-filter や filter を付けない。付けると、スマートフォンで
+   左上のメニューを開いた時に、中身がメニューの高さに押しつぶされる
+   (2026-09-07 に鯖民から報告があった不具合)。 */
+
+/* 小さめの PC やタブレットの幅では、上のメニューの名前が折れないように、すき間をつめる */
+.navbar__item {
+    white-space: nowrap;
+}
+
+@media (min-width: 997px) and (max-width: 1240px) {
+    .navbar__title {
+        display: none;
+    }
+
+    .navbar__item {
+        padding-inline: 0.5rem;
+        font-size: 0.93rem;
+    }
+
+    .navbar__search-input {
+        width: 9rem;
+    }
+}
+
+/* 長い表などを閉じておく箱。「押すと開く」と分かる見た目にする */
+.markdown details {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border: 1px solid var(--ifm-color-emphasis-300);
+    border-radius: 8px;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+}
+
+.markdown details > summary {
+    padding: 0.75rem 1rem 0.75rem 2.25rem;
+    border-radius: 7px;
+    font-weight: 600;
+    color: var(--ifm-color-primary);
+    background: var(--ymg-tint);
+    cursor: pointer;
+}
+
+.markdown details > summary::before {
+    top: 1.15rem;
+    left: 1.1rem;
+    border-left-color: var(--ifm-color-primary);
+}
+
+.markdown details > div {
+    padding: 0 1rem;
+}
+
+@media (max-width: 996px) {
+    .markdown details > div {
+        padding: 0 0.45rem;
+    }
+}
+
+.markdown details > div > div {
+    margin-top: 0;
+    padding-top: 1rem;
+    border-top: 0;
 }
 
 /* ブログ一覧: 既定は記事ごとに<hr>で区切るだけの素朴なリストだったため、

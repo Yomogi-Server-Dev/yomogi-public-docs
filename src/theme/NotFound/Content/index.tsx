@@ -37,9 +37,9 @@ export default function NotFoundContent({className}: Props): ReactNode {
                         <Home className={styles.buttonIcon} aria-hidden="true" />
                         トップページへ
                     </Link>
-                    <Link className="button button--outline button--primary button--lg" to="/docs/living/how-to-join">
+                    <Link className="button button--outline button--primary button--lg" to="/docs/living/commands">
                         <Building2 className={styles.buttonIcon} aria-hidden="true" />
-                        生活サーバーを見る
+                        生活サーバーの機能をさがす
                     </Link>
                     <Link className={clsx('button button--lg', styles.wolfButton)} to="/docs/wolf/how-to-join">
                         <Swords className={styles.buttonIcon} aria-hidden="true" />

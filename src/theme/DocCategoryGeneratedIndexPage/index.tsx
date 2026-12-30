@@ -2,6 +2,10 @@ import React, {type ReactNode} from 'react';
 import OriginalDocCategoryGeneratedIndexPage from '@theme-original/DocCategoryGeneratedIndexPage';
 import type {Props} from '@theme/DocCategoryGeneratedIndexPage';
 import {Moon, Building2, ClipboardList, type LucideIcon} from 'lucide-react';
+import {PageMetadata} from '@docusaurus/theme-common';
+import DocBreadcrumbs from '@theme/DocBreadcrumbs';
+import Heading from '@theme/Heading';
+import FeatureFinder from '@site/src/components/FeatureFinder';
 import styles from './styles.module.css';
 
 // faq/supplement/commandsの自動生成インデックスページは、トップページの
@@ -24,7 +28,20 @@ function sectionBadge(permalink: string): {icon: LucideIcon; label: string; acce
 }
 
 export default function DocCategoryGeneratedIndexPageWrapper(props: Props): ReactNode {
-    const badge = sectionBadge(props.categoryGeneratedIndex.permalink);
+    const {title, description, permalink} = props.categoryGeneratedIndex;
+    // 機能の一覧は約 40 あるので、カードではなく、言葉でしぼりこめる一覧にする。
+    if (permalink.replace(/\/$/, '') === '/docs/living/commands') {
+        return (
+            <>
+                <PageMetadata title={title} description={description} />
+                <DocBreadcrumbs />
+                <Heading as="h1">{title}</Heading>
+                <p>{description}</p>
+                <FeatureFinder />
+            </>
+        );
+    }
+    const badge = sectionBadge(permalink);
     return (
         <>
             {badge && (
