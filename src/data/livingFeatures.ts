@@ -50,6 +50,7 @@ import {
     Hammer,
     Dices,
     PersonStanding,
+    KeyRound,
 } from 'lucide-react';
 import type {FeatureCategory} from './featureIndexTypes';
 
@@ -505,6 +506,15 @@ export const livingFeatureCategories: FeatureCategory[] = [
                 how: 'ほとんどは、そのまますぐに使える',
                 words: '座る 整理 設定 日本語 計算 本',
                 next: ['living/commands/phone', 'living/commands/elevator', 'living/commands/mute'],
+            },
+            {
+                path: 'living/commands/yomogi-web-account',
+                title: 'よもぎwebアカウント',
+                icon: KeyRound,
+                desc: '近距離VCなど、webサイトの機能で使うアカウント',
+                how: 'ブラウザで https://account.ymg24.org を開く',
+                words: 'ログイン 登録 連携 認証コード パスワード パスキー ディスコード',
+                next: ['living/commands/limited-vc', 'living/commands/convenience'],
             },
         ],
     },
