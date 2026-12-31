@@ -45,6 +45,7 @@ import {
     Backpack,
     Compass,
     ChefHat,
+    KeyRound,
 } from 'lucide-react';
 import type {FeatureCategory} from './featureIndexTypes';
 
@@ -126,6 +127,7 @@ export const livingFeatureCategories: FeatureCategory[] = [
         items: [
             {path: 'living/commands/custom-items', title: 'よもぎ端末とオリジナルアイテム', icon: Backpack},
             {path: 'living/commands/convenience', title: '便利な機能', icon: Compass},
+            {path: 'living/commands/yomogi-web-account', title: 'よもぎwebアカウント', icon: KeyRound},
         ],
     },
 ];
